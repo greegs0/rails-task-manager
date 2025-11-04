@@ -1,0 +1,15 @@
+<h1>All tasks</h1>
+
+<ul class="list-unstyled">
+  <% @tasks.each do |task| %>
+    <li class="mb-2">
+      <input class="form-check-input me-2" type="checkbox" <%= "checked" if task.completed %> disabled>
+      <%= link_to task.title, task_path(task) %> - <%= task.details %>
+      |
+      <%= link_to "Delete",
+                  task_path(task),
+                  data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+                  class: "text-danger" %>
+    </li>
+  <% end %>
+</ul>
